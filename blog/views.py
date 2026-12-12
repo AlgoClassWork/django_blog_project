@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import Post
 from .forms import UserCreationForm
 
@@ -10,5 +10,10 @@ def home(request):
 
 def register(request):
     form = UserCreationForm()
-    context = {'form': form}
-    return render(request, 'register.html', context)
+    if request.method == 'GET':
+        context = {'form': form}
+        return render(request, 'register.html', context)
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        user = form.save()
+        return redirect('home')
