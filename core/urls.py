@@ -29,6 +29,8 @@ urlpatterns = [
     path('register/', register, name='register'),
     # http://127.0.0.1:8000/login
     path('login/', views.LoginView.as_view(template_name='login.html') , name='login'),
+    # http://127.0.0.1:8000/logout
+    path('logout/', views.LogoutView.as_view() , name='logout'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
