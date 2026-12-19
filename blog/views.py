@@ -49,3 +49,9 @@ def update_post(request, id):
             form.save()
             return redirect('home')
     return render( request, 'create.html', context)
+
+def delete_post(request, id):
+    post = get_object_or_404(Post, id=id)
+    if post.author == request.user:
+        post.delete()
+    return redirect('home')
