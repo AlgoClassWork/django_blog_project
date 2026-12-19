@@ -47,6 +47,10 @@
         <a href="{% url 'login' %}"> Войти </a>
     {% endif %}
 
+    {% if user.is_authenticated %}
+        <br> <a href="{% url 'create' %}"> + Создать пост </a>
+    {% endif %}
+
     <!-- Сетка: 1 колонка на мобильных, 2 на планшетах, 3 на ПК -->
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         
