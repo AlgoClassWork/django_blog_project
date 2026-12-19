@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Post
 from .forms import UserCreationForm, PostForm
 from django.contrib.auth import login
@@ -34,3 +34,18 @@ def create_post(request):
             return redirect('home')
     return render(request, 'create.html', context)
 
+
+def update_post(request, id):
+    post = get_object_or_404(Post, id=id)
+    form = PostForm(instance=post)
+    context = {'form': form}
+
+    if post.author != request.user:
+        return redirect('home')
+
+    if request.method == 'POST':
+        form = PostForm(request.POST, request.FILES, instance=post)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    return render( request, 'create.html', context)

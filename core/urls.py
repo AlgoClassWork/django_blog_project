@@ -19,7 +19,7 @@ from django.conf.urls.static import static
 from django.conf import settings
 from django.contrib.auth import views
 
-from blog.views import home, register, create_post
+from blog.views import home, register, create_post, update_post
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -33,6 +33,8 @@ urlpatterns = [
     path('logout/', views.LogoutView.as_view() , name='logout'),
     # http://127.0.0.1:8000/create
     path('create/', create_post , name='create'),
+    # http://127.0.0.1:8000/update
+    path('update/<int:id>/', update_post , name='update'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
